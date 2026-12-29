@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dynamic-file-compression-utility"
+version = "0.1.0"
+description = "Adaptive streaming lossless file compression"
+requires-python = ">=3.10"
+dependencies = ["zstandard>=0.22", "brotli>=1.1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+dfc = "dfc.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["dfc*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
